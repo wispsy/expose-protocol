@@ -1,4 +1,4 @@
-# expose_protocol
+# expose-protocol
 
 Expose locally configured programs through validated macOS URL schemes.
 Python 3.14; no runtime dependencies.
@@ -149,5 +149,5 @@ Distribution checks build a wheel/source archive and exercise a freshly
 installed wheel from outside the checkout. Source development is independent
 of package publication.
 
-[Roadmap](https://github.com/wispsy/expose_protocol/issues/1)
+[Roadmap](https://github.com/wispsy/expose-protocol/issues/1)
 and [Project](https://github.com/orgs/wispsy/projects/8) track development.
