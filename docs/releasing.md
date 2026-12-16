@@ -7,7 +7,7 @@ app identifier. Existing managed handlers can be replaced or removed; unrelated
 handlers still require explicit takeover, and failed replacement restores the
 old app, receipt and selected handler.
 
-Run `uv build --out-dir dist`, `python scripts/check_release.py dist --tag
+Run `ev build --backend declared --dist dist .`, `python scripts/check_release.py dist --tag
 v0.1.1`, and `python scripts/check_distribution.py dist` on Python 3.14.
 The last command installs both selected artifacts into independent environments
 outside the checkout and tests URL/argv handling, entry points, examples and

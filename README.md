@@ -10,8 +10,8 @@ python -m pip install expose-protocol
 expose-protocol --help
 ```
 
-The examples below use `uv` from a source checkout. After installing from PyPI,
-invoke `expose-protocol` directly in place of `uv run expose-protocol`.
+The examples below use Evok from a source checkout. After installing from PyPI,
+invoke `expose-protocol` directly in place of `ev exec expose-protocol`.
 
 ## Releases
 
@@ -53,10 +53,11 @@ type = "path"
 Save this as `vim.toml` beside an existing `README.md`, then:
 
 ```sh
-uv sync --locked
-uv run expose-protocol validate --config vim.toml
-uv run expose-protocol link --config vim.toml file=README.md --markdown 'Edit README'
-uv run expose-protocol inspect --config vim.toml 'vim://open?file=README.md'
+ev install
+ev env verify
+ev exec expose-protocol validate --config vim.toml
+ev exec expose-protocol link --config vim.toml file=README.md --markdown 'Edit README'
+ev exec expose-protocol inspect --config vim.toml 'vim://open?file=README.md'
 ```
 
 Canonical URLs use `scheme://action?name=value` with UTF-8 percent encoding.
@@ -76,8 +77,8 @@ not sandbox the chosen program or secure a hostile local filesystem.
 Launch from the CLI:
 
 ```sh
-uv run expose-protocol run --config vim.toml 'vim://open?file=README.md' --dry-run
-uv run expose-protocol run --config vim.toml 'vim://open?file=README.md'
+ev exec expose-protocol run --config vim.toml 'vim://open?file=README.md' --dry-run
+ev exec expose-protocol run --config vim.toml 'vim://open?file=README.md'
 ```
 
 `run` shows the resolved argv and working directory and asks for confirmation.
@@ -92,7 +93,7 @@ to automate Terminal on the first Terminal launch.
 Build a URL application on macOS:
 
 ```sh
-uv run expose-protocol build --config vim.toml --output './Vim Links.app'
+ev exec expose-protocol build --config vim.toml --output './Vim Links.app'
 ```
 
 The output path must be new and its parent must exist. The app receives a local
@@ -108,9 +109,9 @@ notarization are separate release concerns.
 Install, update or remove a handler:
 
 ```sh
-uv run expose-protocol install --config vim.toml
-uv run expose-protocol install --config vim.toml --replace
-uv run expose-protocol uninstall vim
+ev exec expose-protocol install --config vim.toml
+ev exec expose-protocol install --config vim.toml --replace
+ev exec expose-protocol uninstall vim
 ```
 
 Installation builds into `~/Applications/Expose Protocol`, registers the app
@@ -136,8 +137,8 @@ removing a stale lock. Personal URL handlers are not installed by the tests.
 Development:
 
 ```sh
-uv run python -m unittest discover -s tests -v
-uv build
+ev exec python -m unittest discover -s tests -v
+ev build --backend declared --dist dist .
 python scripts/check_distribution.py
 ```
 
