@@ -63,7 +63,7 @@ def main():
         root = Path(directory).resolve()
         dist = supplied or root / "dist"
         if supplied is None:
-            run(["uv", "build", "--out-dir", dist], cwd=REPOSITORY)
+            run(["ev", "build", "--backend", "declared", "--dist", dist, "."], cwd=REPOSITORY)
         wheel, = dist.glob("*.whl")
         source, = dist.glob("*.tar.gz")
         with ZipFile(wheel) as archive:
