@@ -1,6 +1,6 @@
 [project]
 name = "expose-protocol"
-version = "0.1.1"
+version = "0.1.2"
 description = "Expose local programs through validated macOS URL schemes."
 readme = "README.md"
 license = "MIT"
