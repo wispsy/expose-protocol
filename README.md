@@ -26,14 +26,14 @@ signed 0.1.0 apps and their matching installation receipts. Explicit replacement
 upgrades an existing managed app without requiring foreign-handler takeover;
 removal and failed-update recovery preserve its original handler. Unrelated
 or mismatched app/receipt identities remain refused.
-See [release qualification](docs/releasing.md).
+See [release qualification](https://github.com/wispsy/expose-protocol/blob/main/docs/releasing.md).
 
 ## Usage
 
 Choose a protocol name, a program and its typed arguments in a local profile,
 build/install its URL app, then use the generated links in Markdown or your CLI.
 The [examples](examples/README.md) include Vim, nano and a fixed Python script;
-the [API reference](docs/API.md) covers definitions, validation and launch rules.
+the [API reference](https://github.com/wispsy/expose-protocol/blob/main/docs/API.md) covers definitions, validation and launch rules.
 
 A local TOML definition selects a fixed executable, argv template, file root,
 action and typed URL fields. For example:
